@@ -1,9 +1,9 @@
-name: SalBlox
+name: Blox
 options:
   bundleIdPrefix: xyz.justsal
   deploymentTarget: { iOS: "17.0" }
 packages:
-  SalBloxKit: { path: Packages/SalBloxKit }
+  BloxKit: { path: Packages/BloxKit }
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -12,12 +12,12 @@ settings:
     CODE_SIGNING_ALLOWED: "NO"
     TARGETED_DEVICE_FAMILY: "1"
 targets:
-  SalBlox:
+  Blox:
     type: application
     platform: iOS
     sources: [App]
     dependencies:
-      - package: SalBloxKit
+      - package: BloxKit
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: xyz.justsal.Blox
@@ -33,20 +33,20 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         CADisableMinimumFrameDurationOnPhone: true
         ITSAppUsesNonExemptEncryption: false
-        BloxAPI: https://justsal.xyz/blox-api/KEY
-  SalBloxUITests:
+        BloxAPI: ""
+  BloxUITests:
     type: bundle.ui-testing
     platform: iOS
     sources: [UITests]
     dependencies:
-      - target: SalBlox
+      - target: Blox
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: xyz.justsal.BloxUITests
 schemes:
-  SalBlox:
+  Blox:
     build:
       targets:
-        SalBlox: all
+        Blox: all
     test:
-      targets: [SalBloxUITests]
+      targets: [BloxUITests]
